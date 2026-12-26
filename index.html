@@ -85,6 +85,100 @@
             <p><span lang="fr">Fais un clic droit sur lui pour changer ses yeux, la taille des pixels ou le peindre toi-même.</span><span lang="en">Right-click him to change his eyes or pixel size, or to paint him yourself (the app menu is in French).</span></p>
         </section>
 
+        <section class="garde-robe">
+            <h2><span lang="fr">Sa garde-robe</span><span lang="en">His wardrobe</span></h2>
+            <p><span lang="fr">Choisis une tenue pour l’essayer. Dans l’application, fais un clic droit sur lui pour l’habiller.</span><span lang="en">Pick an outfit to try it on. In the app, right-click him to dress him up.</span></p>
+            <label class="nommer"><span lang="fr">Son nom</span><span lang="en">His name</span> <input id="nom" type="text" maxlength="16" autocomplete="off"></label>
+            <div class="scene-essayage">
+                <output id="etiquette" hidden></output>
+                <img id="essayage" src="img/garde-robe/echarpe.png" width="142" height="114" alt="Le chat avec la tenue choisie">
+            </div>
+            <div class="tenues">
+                <button type="button" data-tenue="casquette-rose" aria-pressed="false">
+                    <img src="img/garde-robe/casquette-rose-mini.png" width="70" height="70" alt="">
+                    <span lang="fr">Casquette rose</span><span lang="en">Pink cap</span>
+                </button>
+                <button type="button" data-tenue="casquette-marron" aria-pressed="false">
+                    <img src="img/garde-robe/casquette-marron-mini.png" width="70" height="70" alt="">
+                    <span lang="fr">Casquette marron</span><span lang="en">Brown cap</span>
+                </button>
+                <button type="button" data-tenue="casquette-prune" aria-pressed="false">
+                    <img src="img/garde-robe/casquette-prune-mini.png" width="70" height="70" alt="">
+                    <span lang="fr">Casquette prune</span><span lang="en">Plum cap</span>
+                </button>
+                <button type="button" data-tenue="casquette-noire" aria-pressed="false">
+                    <img src="img/garde-robe/casquette-noire-mini.png" width="70" height="70" alt="">
+                    <span lang="fr">Casquette noire</span><span lang="en">Black cap</span>
+                </button>
+                <button type="button" data-tenue="casquette-carreaux" aria-pressed="false">
+                    <img src="img/garde-robe/casquette-carreaux-mini.png" width="70" height="70" alt="">
+                    <span lang="fr">À carreaux</span><span lang="en">Plaid cap</span>
+                </button>
+                <button type="button" data-tenue="casquette-grise" aria-pressed="false">
+                    <img src="img/garde-robe/casquette-grise-mini.png" width="70" height="70" alt="">
+                    <span lang="fr">Casquette grise</span><span lang="en">Grey cap</span>
+                </button>
+                <button type="button" data-tenue="bonnet" aria-pressed="false">
+                    <img src="img/garde-robe/bonnet-mini.png" width="70" height="70" alt="">
+                    <span lang="fr">Bonnet léopard</span><span lang="en">Leopard hat</span>
+                </button>
+                <button type="button" data-tenue="coiffe" aria-pressed="false">
+                    <img src="img/garde-robe/coiffe-mini.png" width="70" height="70" alt="">
+                    <span lang="fr">Coiffe dentelle</span><span lang="en">Lace headband</span>
+                </button>
+                <button type="button" data-tenue="noeud" aria-pressed="false">
+                    <img src="img/garde-robe/noeud-mini.png" width="70" height="70" alt="">
+                    <span lang="fr">Gros nœud</span><span lang="en">Big bow</span>
+                </button>
+                <button type="button" data-tenue="casque" aria-pressed="false">
+                    <img src="img/garde-robe/casque-mini.png" width="70" height="70" alt="">
+                    <span lang="fr">Casque étoiles</span><span lang="en">Star headphones</span>
+                </button>
+                <button type="button" data-tenue="barrettes" aria-pressed="false">
+                    <img src="img/garde-robe/barrettes-mini.png" width="70" height="70" alt="">
+                    <span lang="fr">Barrettes</span><span lang="en">Button clips</span>
+                </button>
+                <button type="button" data-tenue="perles" aria-pressed="false">
+                    <img src="img/garde-robe/perles-mini.png" width="70" height="70" alt="">
+                    <span lang="fr">Perles</span><span lang="en">Pearls</span>
+                </button>
+                <button type="button" data-tenue="grelot" aria-pressed="false">
+                    <img src="img/garde-robe/grelot-mini.png" width="70" height="70" alt="">
+                    <span lang="fr">Grelot</span><span lang="en">Bell collar</span>
+                </button>
+                <button type="button" data-tenue="echarpe" aria-pressed="true">
+                    <img src="img/garde-robe/echarpe-mini.png" width="70" height="70" alt="">
+                    <span lang="fr">Écharpe</span><span lang="en">Scarf</span>
+                </button>
+                <button type="button" data-tenue="capeline" aria-pressed="false">
+                    <img src="img/garde-robe/capeline-mini.png" width="70" height="70" alt="">
+                    <span lang="fr">Capeline</span><span lang="en">Capelet</span>
+                </button>
+                <button type="button" data-tenue="lunettes" aria-pressed="false">
+                    <img src="img/garde-robe/lunettes-mini.png" width="70" height="70" alt="">
+                    <span lang="fr">Lunettes</span><span lang="en">Glasses</span>
+                </button>
+                <button type="button" data-tenue="manchettes" aria-pressed="false">
+                    <img src="img/garde-robe/manchettes-mini.png" width="70" height="70" alt="">
+                    <span lang="fr">Manchettes</span><span lang="en">Lace cuffs</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="moments apercu-menu">
+            <h2><span lang="fr">Son menu</span><span lang="en">His menu</span></h2>
+            <div class="rangee">
+                <figure>
+                    <img src="img/menu-jour.png" alt="Menu de jour : les chapeaux">
+                    <figcaption><span lang="fr">Clic droit sur lui pour l’habiller.</span><span lang="en">Right-click him to dress him up.</span></figcaption>
+                </figure>
+                <figure>
+                    <img src="img/menu-nuit.png" alt="Menu de nuit : les réglages">
+                    <figcaption><span lang="fr">La nuit, le menu prend la couleur de ses yeux. Son nom se choisit dans les réglages.</span><span lang="en">At night, the menu takes on his eye color. Name him in the settings.</span></figcaption>
+                </figure>
+            </div>
+        </section>
+
         <section id="telecharger" class="telecharger">
             <h2><span lang="fr">Ramène-le chez toi</span><span lang="en">Take him home</span></h2>
             <div class="boutons">
@@ -118,5 +212,6 @@
     <script src="modele.js"></script>
     <script src="chat.js"></script>
     <script src="script.js"></script>
+    <script src="garde-robe.js"></script>
 </body>
 </html>
