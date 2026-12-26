@@ -81,8 +81,5 @@ Il est en HTML, CSS et JavaScript, avec three.js pour le chat en 3D, en françai
 ## Crédits
 
 Le modèle 3D du chat et ses textures sont de moi.
-
-- Clavier : [Low profile mechanical keyboard](https://free3d.com/3d-model/low-profile-mechanical-keyboard-337074.html) par datsketch (Free3D, Personal Use License)
-- Souris : [3D mouse](https://free3d.com/3d-model/3d-mouse-39684.html) par sabasti (Free3D, Personal Use License)
 - [JNativeHook](https://github.com/kwhat/jnativehook), [OpenJFX](https://openjfx.io), [three.js](https://threejs.org)
 - Polices Instrument Sans et Pixelify Sans
