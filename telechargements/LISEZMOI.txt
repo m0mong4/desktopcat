@@ -1,5 +1,0 @@
-Mets ici, avec exactement ces noms :
-
-ChatBureau-windows.zip
-ChatBureau-mac-apple-silicon.tar.xz
-ChatBureau-mac-intel.tar.xz
