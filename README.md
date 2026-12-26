@@ -6,8 +6,6 @@ Un petit chat en pixels qui reste sur ton écran et tape en même temps que toi.
 
 <img src="docs/chat.gif" alt="Le chat qui tape sur son clavier" width="600">
 
-[Télécharger](../../releases/latest)
-
 </div>
 
 ## Ce qu'il fait
@@ -34,9 +32,6 @@ Il y a aussi 5 couleurs d'yeux et 4 tailles de pixels.
 
 Le clavier s'allume, en arc-en-ciel ou dans la couleur de ton choix.
 
-## Installation
-
-Les fichiers sont dans les [releases](../../releases/latest). Java n'a pas besoin d'être installé.
 
 **Windows**
 
@@ -55,14 +50,7 @@ Les fichiers sont dans les [releases](../../releases/latest). Java n'a pas besoi
 
 L'application lit le clavier et la souris pour s'animer. Elle n'enregistre pas ce que tu tapes et n'envoie rien sur internet. Elle écrit seulement tes réglages dans `.chat-bureau.properties`.
 
-## Lancer le code
 
-Il faut Java 17 ou plus et Maven.
-
-```bash
-cd chat
-mvn javafx:run
-```
 
 | Fichier | Rôle |
 |---|---|
@@ -81,8 +69,5 @@ Il est en HTML, CSS et JavaScript, avec three.js pour le chat en 3D, en françai
 ## Crédits
 
 Le modèle 3D du chat et ses textures sont de moi.
-
-- Clavier : [Low profile mechanical keyboard](https://free3d.com/3d-model/low-profile-mechanical-keyboard-337074.html) par datsketch (Free3D, Personal Use License)
-- Souris : [3D mouse](https://free3d.com/3d-model/3d-mouse-39684.html) par sabasti (Free3D, Personal Use License)
 - [JNativeHook](https://github.com/kwhat/jnativehook), [OpenJFX](https://openjfx.io), [three.js](https://threejs.org)
 - Polices Instrument Sans et Pixelify Sans
