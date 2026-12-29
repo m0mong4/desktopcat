@@ -187,6 +187,7 @@ summary:focus-visible {
 }
 
 .bureau {
+    position: relative;
     background: var(--ardoise);
     color: #f4ece4;
     border-top: 12px solid var(--rose);
@@ -277,12 +278,77 @@ figure {
     max-width: 100%;
 }
 
+.moments figure {
+    background: var(--gris);
+    color: #333a3c;
+    border: 2px solid #333a3c;
+    border-radius: 14px;
+    box-shadow: 0 6px 0 #333a3c;
+    padding: 10px 10px 16px;
+    transition: transform 0.15s;
+}
+
+.moments figure:nth-child(odd) {
+    transform: rotate(-1.2deg);
+}
+
+.moments figure:nth-child(even) {
+    transform: rotate(1deg);
+}
+
+.moments figure:hover {
+    transform: translateY(-4px);
+}
+
 figure canvas {
+    display: block;
     width: 100%;
+    background: var(--sauge);
+    border-radius: 8px;
 }
 
 figcaption {
-    padding: 8px 16px 0;
+    padding: 10px 8px 0;
+    font-size: 0.95rem;
+    line-height: 1.45;
+}
+
+.astuce {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.nouveau {
+    position: relative;
+    max-width: 520px;
+    margin: 0 auto 36px;
+    padding: 22px 24px 16px;
+    border: 2px dashed currentColor;
+    border-radius: 14px;
+}
+
+.nouveau strong {
+    position: absolute;
+    top: -16px;
+    left: 20px;
+    padding: 0 10px;
+    background: var(--rose);
+    color: #333a3c;
+    border-radius: 6px;
+    font-family: "Pixelify Sans", monospace;
+    transform: rotate(-3deg);
+}
+
+.boutons .touche {
+    min-width: 170px;
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+.touche small {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 400;
 }
 
 .telecharger {
@@ -302,7 +368,8 @@ figcaption {
 
 details {
     text-align: left;
-    padding: 10px 0;
+    padding: 12px 0;
+    border-bottom: 2px dotted var(--sauge);
 }
 
 summary {
@@ -362,10 +429,6 @@ html[lang="en"] body [lang="fr"] {
     padding: 6px 16px;
 }
 
-.bureau {
-    position: relative;
-}
-
 .bureau .langue {
     position: absolute;
     left: 5%;
@@ -381,7 +444,6 @@ html[lang="en"] body [lang="fr"] {
     }
 }
 
-/* Garde-robe */
 .garde-robe {
     margin-top: 80px;
     padding: 56px 20px 40px;

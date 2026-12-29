@@ -379,9 +379,13 @@ function eclairer(nuit) {
     });
 }
 
+let copie = new Uint8ClampedArray(0);
+
 function dessiner(toile, vue) {
     const [x, y, largeur, hauteur] = vue;
-    rendu.setSize(toile.width, toile.height, false);
+    if (rendu.domElement.width !== toile.width || rendu.domElement.height !== toile.height) {
+        rendu.setSize(toile.width, toile.height, false);
+    }
     camera.setViewOffset(160, 133, x, y, largeur, hauteur);
     rendu.render(scene, camera);
 
@@ -392,10 +396,13 @@ function dessiner(toile, vue) {
     const l = toile.width;
     const h = toile.height;
     const image = pinceau.getImageData(0, 0, l, h);
-    const avant = image.data.slice();
+    if (copie.length !== image.data.length) {
+        copie = new Uint8ClampedArray(image.data.length);
+    }
+    copie.set(image.data);
 
     function plein(i) {
-        return avant[i * 4 + 3] > 127;
+        return copie[i * 4 + 3] > 127;
     }
 
     for (let i = 0; i < l * h; i++) {

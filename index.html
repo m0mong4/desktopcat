@@ -23,6 +23,7 @@
         <section class="accueil">
             <h1><span lang="fr">Ton clavier a un nouveau collègue</span><span lang="en">Your keyboard has a new coworker</span></h1>
             <p><span lang="fr">Tape quelque chose, il tape avec toi.</span><span lang="en">Type something, he types with you.</span></p>
+            <p class="astuce"><span lang="fr">Pas de clavier sous la main ? Clique sur lui.</span><span lang="en">No keyboard around? Click on him.</span></p>
 
             <canvas id="chat" width="142" height="114" aria-label="Le chat de bureau devant son clavier"></canvas>
 
@@ -181,10 +182,25 @@
 
         <section id="telecharger" class="telecharger">
             <h2><span lang="fr">Ramène-le chez toi</span><span lang="en">Take him home</span></h2>
+
+            <div class="nouveau">
+                <strong><span lang="fr">Quoi de neuf ?</span><span lang="en">What's new?</span></strong>
+                <p><span lang="fr">Il a fait un régime : il prend bien moins de mémoire et de processeur, pour te laisser jouer tranquille.</span><span lang="en">He went on a diet: he uses far less memory and processor, so you can play in peace.</span></p>
+            </div>
+
             <div class="boutons">
-                <a class="touche" href="telechargements/windowscat.zip" download>Windows</a>
-                <a class="touche" href="telechargements/Catmacapplesilicon.tar.xz" download><span lang="fr">Mac, puce Apple</span><span lang="en">Mac, Apple chip</span></a>
-                <a class="touche" href="telechargements/catmacintel.tar.xz" download><span lang="fr">Mac, puce Intel</span><span lang="en">Mac, Intel chip</span></a>
+                <a class="touche" href="telechargements/windowscat.zip" download>
+                    Windows
+                    <small><span lang="fr">10 et 11</span><span lang="en">10 and 11</span></small>
+                </a>
+                <a class="touche" href="telechargements/Catmacapplesilicon.tar.xz" download>
+                    Mac
+                    <small><span lang="fr">puce Apple</span><span lang="en">Apple chip</span></small>
+                </a>
+                <a class="touche" href="telechargements/catmacintel.tar.xz" download>
+                    Mac
+                    <small><span lang="fr">puce Intel</span><span lang="en">Intel chip</span></small>
+                </a>
             </div>
 
             <details>
@@ -193,8 +209,12 @@
             </details>
             <details>
                 <summary><span lang="fr">Comment l'installer sur Mac ?</span><span lang="en">How do I install it on Mac?</span></summary>
-                <p><span lang="fr">Ouvre le fichier téléchargé et glisse ChatBureau dans Applications. S'il est bloqué, va dans Réglages Système, « Confidentialité et sécurité », puis « Ouvrir quand même ». Autorise-le ensuite dans « Accessibilité » et « Surveillance de l'entrée », et relance-le.</span><span lang="en">Open the downloaded file and drag ChatBureau into Applications. If it gets blocked, go to System Settings, "Privacy & Security", then "Open Anyway". Then allow it under "Accessibility" and "Input Monitoring", and launch it again.</span></p>
+                <p><span lang="fr">Ouvre le fichier téléchargé et glisse ChatBureau dans Applications. S'il est bloqué, va dans Réglages Système, « Confidentialité et sécurité », puis « Ouvrir quand même ». Autorise-le ensuite dans « Surveillance de l'entrée » et relance-le.</span><span lang="en">Open the downloaded file and drag ChatBureau into Applications. If it gets blocked, go to System Settings, "Privacy & Security", then "Open Anyway". Then allow it under "Input Monitoring" and launch it again.</span></p>
                 <p><span lang="fr">Pour connaître ta puce : menu Pomme, puis « À propos de ce Mac ».</span><span lang="en">To check your chip: Apple menu, then "About This Mac".</span></p>
+            </details>
+            <details>
+                <summary><span lang="fr">Est-ce qu'il reste visible pendant que je joue ?</span><span lang="en">Does he stay visible while I play?</span></summary>
+                <p><span lang="fr">Oui, si ton jeu est en « plein écran fenêtré » (ou « sans bordure »). En plein écran exclusif, le jeu passe devant tout le reste.</span><span lang="en">Yes, if your game runs in "borderless" or "windowed fullscreen" mode. In exclusive fullscreen, the game covers everything else.</span></p>
             </details>
             <details>
                 <summary><span lang="fr">Pourquoi il lit mon clavier ?</span><span lang="en">Why does it read my keyboard?</span></summary>

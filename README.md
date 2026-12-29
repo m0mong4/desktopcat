@@ -13,7 +13,8 @@ Un petit chat en pixels qui reste sur ton écran et tape en même temps que toi.
 - Il étire ses pattes jusqu'à la touche que tu viens d'appuyer
 - Il a sa propre souris et suit la tienne des yeux
 - Il cligne des yeux, remue la queue et s'endort après 20 secondes sans rien faire
-- Il se déplace à la souris et reste toujours au premier plan
+- Il se déplace à la souris et reste toujours au premier plan, même sur un jeu en plein écran fenêtré
+- Il reste léger pour ne pas gêner tes jeux
 - Tu peux le peindre toi-même
 
 Tous les réglages sont dans le menu du clic droit.
@@ -44,7 +45,7 @@ Le clavier s'allume, en arc-en-ciel ou dans la couleur de ton choix.
 1. Prends le fichier qui correspond à ta puce (Apple ou Intel) et ouvre-le.
 2. Glisse `ChatBureau` dans Applications.
 3. S'il est bloqué : Réglages Système, « Confidentialité et sécurité », « Ouvrir quand même ».
-4. Autorise-le dans « Accessibilité » et « Surveillance de l'entrée », puis relance-le.
+4. Autorise-le dans « Surveillance de l'entrée », puis relance-le.
 
 ## Vie privée
 
@@ -57,6 +58,8 @@ L'application lit le clavier et la souris pour s'animer. Elle n'enregistre pas c
 | `Chat.java` | la fenêtre, les animations et le menu |
 | `Apparence.java` | les pelages, les yeux, la peinture et la sauvegarde |
 | `Clavier.java` | la position de chaque touche |
+| `Windows.java` | lit le clavier et la souris sous Windows |
+| `Mac.java` | lit le clavier et la souris sous macOS |
 | `lanceur.c` | le `.exe` pour Windows |
 | `convertir.py` | transforme les modèles 3D en `models.bin` |
 
@@ -69,5 +72,5 @@ Il est en HTML, CSS et JavaScript, avec three.js pour le chat en 3D, en françai
 ## Crédits
 
 Le modèle 3D du chat et ses textures sont de moi.
-- [JNativeHook](https://github.com/kwhat/jnativehook), [OpenJFX](https://openjfx.io), [three.js](https://threejs.org)
-- Polices Instrument Sans et Pixelify Sans
+- [OpenJFX](https://openjfx.io), [three.js](https://threejs.org)
+- Polices Instrument Sans, Pixelify Sans et Libre Baskerville

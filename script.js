@@ -77,12 +77,21 @@ function illustrations() {
     etatChat.dernierGeste = maintenant();
 }
 
+let chatVisible = true;
+
+new IntersectionObserver(function (entrees) {
+    chatVisible = entrees[0].isIntersecting;
+}).observe(toile);
+
 function boucle() {
+    requestAnimationFrame(boucle);
     const t = maintenant();
+    if (!chatVisible || t - avant < 1 / 31) {
+        return;
+    }
     animer(t, Math.min(0.05, t - avant));
     avant = t;
     dessiner(toile, VUE_ENTIERE);
-    requestAnimationFrame(boucle);
 }
 
 document.addEventListener("keydown", function (event) {
