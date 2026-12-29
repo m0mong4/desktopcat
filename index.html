@@ -14,22 +14,26 @@
             <span lang="fr">Chat de bureau</span><span lang="en">Desktop cat</span>
         </a>
         <nav>
+            <a href="guide.html"><span lang="fr">Aide</span><span lang="en">Help</span></a>
             <a href="#telecharger"><span lang="fr">Télécharger</span><span lang="en">Download</span></a>
+            <button type="button" id="langue" class="langue"><span lang="fr">English</span><span lang="en">Français</span></button>
             <input type="checkbox" id="lumiere" class="interrupteur" aria-label="Mode nuit">
         </nav>
     </header>
 
     <main>
         <section class="accueil">
-            <h1><span lang="fr">Ton clavier a un nouveau collègue</span><span lang="en">Your keyboard has a new coworker</span></h1>
-            <p><span lang="fr">Tape quelque chose, il tape avec toi.</span><span lang="en">Type something, he types with you.</span></p>
-            <p class="astuce"><span lang="fr">Pas de clavier sous la main ? Clique sur lui.</span><span lang="en">No keyboard around? Click on him.</span></p>
+            <h1><span lang="fr">Un chat sur ton bureau</span><span lang="en">A cat on your desktop</span></h1>
+            <p class="chapo"><span lang="fr">C’est un petit chat que j’ai fait en 3D. Il reste sur ton écran et tape sur son clavier en même temps que toi.</span><span lang="en">He’s a little cat I made in 3D. He stays on your screen and types on his keyboard while you type on yours.</span></p>
+            <a class="touche" href="#telecharger"><span lang="fr">Je le veux</span><span lang="en">I want him</span></a>
+            <p class="astuce">Windows 10 / 11 · Mac</p>
 
-            <canvas id="chat" width="142" height="114" aria-label="Le chat de bureau devant son clavier"></canvas>
+            <div class="scene">
+                <canvas id="chat" width="142" height="114" aria-label="Le chat de bureau devant son clavier"></canvas>
+            </div>
+            <p class="astuce"><span lang="fr">Vas-y, écris n’importe quoi, il te suit.</span><span lang="en">Go on, type anything, he’ll follow.</span></p>
 
-            <div class="bureau">
-                <button type="button" id="langue" class="touche langue"><span lang="fr">English</span><span lang="en">Français</span></button>
-                <div class="pelages">
+            <div class="pelages">
                     <button type="button" data-pelage="gris" aria-pressed="true">
                         <canvas width="70" height="70"></canvas>
                         <span lang="fr">Gris</span><span lang="en">Gray</span>
@@ -63,132 +67,29 @@
                         <span lang="fr">Tigré</span><span lang="en">Tabby</span>
                     </button>
                 </div>
-                <a class="touche" href="#telecharger"><span lang="fr">Télécharger</span><span lang="en">Download</span></a>
-            </div>
         </section>
 
-        <section class="moments">
-            <h2><span lang="fr">Ses journées</span><span lang="en">His days</span></h2>
-            <div class="rangee">
-                <figure>
-                    <canvas id="pose-souris" width="142" height="114"></canvas>
-                    <figcaption><span lang="fr">Il a sa propre souris et il suit la tienne des yeux.</span><span lang="en">He has his own mouse and keeps an eye on yours.</span></figcaption>
-                </figure>
-                <figure>
-                    <canvas id="pose-sieste" width="142" height="114"></canvas>
-                    <figcaption><span lang="fr">Quand tu ne fais rien, il pique du nez.</span><span lang="en">When you stop doing things, he dozes off.</span></figcaption>
-                </figure>
-                <figure>
-                    <canvas id="pose-nuit" width="142" height="114"></canvas>
-                    <figcaption><span lang="fr">Le soir, il allume son clavier.</span><span lang="en">At night, he lights up his keyboard.</span></figcaption>
-                </figure>
-            </div>
-            <p><span lang="fr">Fais un clic droit sur lui pour changer ses yeux, la taille des pixels ou le peindre toi-même.</span><span lang="en">Right-click him to change his eyes or pixel size, or to paint him yourself.</span></p>
+        <section class="tuiles">
+            <figure><canvas id="pose-frappe" width="142" height="114"></canvas><figcaption><span lang="fr">Il tape sur les mêmes touches que toi</span><span lang="en">He hits the same keys as you</span></figcaption></figure>
+            <figure><canvas id="pose-souris" width="142" height="114"></canvas><figcaption><span lang="fr">Il a même sa petite souris</span><span lang="en">He even has his own little mouse</span></figcaption></figure>
+            <figure><canvas id="pose-sieste" width="142" height="114"></canvas><figcaption><span lang="fr">Si tu le laisses seul, il dort</span><span lang="en">Leave him alone and he naps</span></figcaption></figure>
+            <figure><canvas id="pose-nuit" width="142" height="114"></canvas><figcaption><span lang="fr">Le soir, son clavier fait des lumières</span><span lang="en">In the evening, his keyboard glows</span></figcaption></figure>
+            <figure><img src="img/menu-jour.png" alt="Le menu des chapeaux"><figcaption><span lang="fr">Clic droit dessus pour le changer</span><span lang="en">Right-click him to change his look</span></figcaption></figure>
+            <figure><img src="img/molette.png" alt="Le chat en petit et en grand à côté d’une souris à molette"><figcaption><span lang="fr">Avec la molette, tu peux l’agrandir ou le rapetisser</span><span lang="en">Scroll to make him bigger or smaller</span></figcaption></figure>
         </section>
 
-        <section class="garde-robe">
-            <h2><span lang="fr">Sa garde-robe</span><span lang="en">His wardrobe</span></h2>
-            <p><span lang="fr">Choisis une tenue pour l’essayer. Dans l’application, fais un clic droit sur lui pour l’habiller.</span><span lang="en">Pick an outfit to try it on. In the app, right-click him to dress him up.</span></p>
-            <label class="nommer"><span lang="fr">Son nom</span><span lang="en">His name</span> <input id="nom" type="text" maxlength="16" autocomplete="off"></label>
-            <div class="scene-essayage">
-                <output id="etiquette" hidden></output>
-                <img id="essayage" src="img/garde-robe/echarpe.png" width="142" height="114" alt="Le chat avec la tenue choisie">
-            </div>
-            <div class="tenues">
-                <button type="button" data-tenue="casquette-rose" aria-pressed="false">
-                    <img src="img/garde-robe/casquette-rose-mini.png" width="70" height="70" alt="">
-                    <span lang="fr">Casquette rose</span><span lang="en">Pink cap</span>
-                </button>
-                <button type="button" data-tenue="casquette-marron" aria-pressed="false">
-                    <img src="img/garde-robe/casquette-marron-mini.png" width="70" height="70" alt="">
-                    <span lang="fr">Casquette marron</span><span lang="en">Brown cap</span>
-                </button>
-                <button type="button" data-tenue="casquette-prune" aria-pressed="false">
-                    <img src="img/garde-robe/casquette-prune-mini.png" width="70" height="70" alt="">
-                    <span lang="fr">Casquette prune</span><span lang="en">Plum cap</span>
-                </button>
-                <button type="button" data-tenue="casquette-noire" aria-pressed="false">
-                    <img src="img/garde-robe/casquette-noire-mini.png" width="70" height="70" alt="">
-                    <span lang="fr">Casquette noire</span><span lang="en">Black cap</span>
-                </button>
-                <button type="button" data-tenue="casquette-carreaux" aria-pressed="false">
-                    <img src="img/garde-robe/casquette-carreaux-mini.png" width="70" height="70" alt="">
-                    <span lang="fr">À carreaux</span><span lang="en">Plaid cap</span>
-                </button>
-                <button type="button" data-tenue="casquette-grise" aria-pressed="false">
-                    <img src="img/garde-robe/casquette-grise-mini.png" width="70" height="70" alt="">
-                    <span lang="fr">Casquette grise</span><span lang="en">Grey cap</span>
-                </button>
-                <button type="button" data-tenue="bonnet" aria-pressed="false">
-                    <img src="img/garde-robe/bonnet-mini.png" width="70" height="70" alt="">
-                    <span lang="fr">Bonnet léopard</span><span lang="en">Leopard hat</span>
-                </button>
-                <button type="button" data-tenue="coiffe" aria-pressed="false">
-                    <img src="img/garde-robe/coiffe-mini.png" width="70" height="70" alt="">
-                    <span lang="fr">Coiffe dentelle</span><span lang="en">Lace headband</span>
-                </button>
-                <button type="button" data-tenue="noeud" aria-pressed="false">
-                    <img src="img/garde-robe/noeud-mini.png" width="70" height="70" alt="">
-                    <span lang="fr">Gros nœud</span><span lang="en">Big bow</span>
-                </button>
-                <button type="button" data-tenue="casque" aria-pressed="false">
-                    <img src="img/garde-robe/casque-mini.png" width="70" height="70" alt="">
-                    <span lang="fr">Casque étoiles</span><span lang="en">Star headphones</span>
-                </button>
-                <button type="button" data-tenue="barrettes" aria-pressed="false">
-                    <img src="img/garde-robe/barrettes-mini.png" width="70" height="70" alt="">
-                    <span lang="fr">Barrettes</span><span lang="en">Button clips</span>
-                </button>
-                <button type="button" data-tenue="perles" aria-pressed="false">
-                    <img src="img/garde-robe/perles-mini.png" width="70" height="70" alt="">
-                    <span lang="fr">Perles</span><span lang="en">Pearls</span>
-                </button>
-                <button type="button" data-tenue="grelot" aria-pressed="false">
-                    <img src="img/garde-robe/grelot-mini.png" width="70" height="70" alt="">
-                    <span lang="fr">Grelot</span><span lang="en">Bell collar</span>
-                </button>
-                <button type="button" data-tenue="echarpe" aria-pressed="true">
-                    <img src="img/garde-robe/echarpe-mini.png" width="70" height="70" alt="">
-                    <span lang="fr">Écharpe</span><span lang="en">Scarf</span>
-                </button>
-                <button type="button" data-tenue="capeline" aria-pressed="false">
-                    <img src="img/garde-robe/capeline-mini.png" width="70" height="70" alt="">
-                    <span lang="fr">Capeline</span><span lang="en">Capelet</span>
-                </button>
-                <button type="button" data-tenue="lunettes" aria-pressed="false">
-                    <img src="img/garde-robe/lunettes-mini.png" width="70" height="70" alt="">
-                    <span lang="fr">Lunettes</span><span lang="en">Glasses</span>
-                </button>
-                <button type="button" data-tenue="manchettes" aria-pressed="false">
-                    <img src="img/garde-robe/manchettes-mini.png" width="70" height="70" alt="">
-                    <span lang="fr">Manchettes</span><span lang="en">Lace cuffs</span>
-                </button>
-            </div>
+        <section class="promesse">
+            <h2><span lang="fr">Promis, il n’est pas curieux</span><span lang="en">Promise, he’s not nosy</span></h2>
+            <p><span lang="fr">Il regarde juste sur quelle touche tu appuies, pour bouger la bonne patte. Il ne garde rien et n’envoie rien.</span><span lang="en">He only looks at which key you press, to move the right paw. He keeps nothing and sends nothing.</span></p>
         </section>
 
-        <section class="moments apercu-menu">
-            <h2><span lang="fr">Son menu</span><span lang="en">His menu</span></h2>
-            <div class="rangee">
-                <figure>
-                    <img src="img/menu-jour.png" alt="Menu de jour : les chapeaux">
-                    <figcaption><span lang="fr">Clic droit sur lui pour l’habiller.</span><span lang="en">Right-click him to dress him up.</span></figcaption>
-                </figure>
-                <figure>
-                    <img src="img/menu-nuit.png" alt="Menu de nuit : les réglages">
-                    <figcaption><span lang="fr">La nuit, le menu prend la couleur de ses yeux. Son nom se choisit dans les réglages.</span><span lang="en">At night, the menu takes on his eye color. Name him in the settings.</span></figcaption>
-                </figure>
-            </div>
-        </section>
-
-        <section id="telecharger" class="telecharger">
-            <h2><span lang="fr">Ramène-le chez toi</span><span lang="en">Take him home</span></h2>
-
-            <div class="nouveau">
-                <strong><span lang="fr">Quoi de neuf ?</span><span lang="en">What's new?</span></strong>
-                <p><span lang="fr">Il a fait un régime : il prend bien moins de mémoire et de processeur, pour te laisser jouer tranquille.</span><span lang="en">He went on a diet: he uses far less memory and processor, so you can play in peace.</span></p>
-            </div>
-
-            <div class="boutons">
+        <section class="fin">
+            <a class="carte" href="guide.html">
+                <h2><span lang="fr">Le guide</span><span lang="en">The guide</span></h2>
+            </a>
+            <div class="carte" id="telecharger">
+                <h2><span lang="fr">Tu veux le même ?</span><span lang="en">Want one too?</span></h2>
+                <div class="boutons">
                 <a class="touche" href="telechargements/windowscat.zip" download>
                     Windows
                     <small><span lang="fr">10 et 11</span><span lang="en">10 and 11</span></small>
@@ -202,36 +103,18 @@
                     <small><span lang="fr">puce Intel</span><span lang="en">Intel chip</span></small>
                 </a>
             </div>
-
-            <details>
-                <summary><span lang="fr">Comment l'installer sur Windows ?</span><span lang="en">How do I install it on Windows?</span></summary>
-                <p><span lang="fr">Extrais tout le zip, puis double-clique sur ChatBureau.exe. Si un écran bleu apparaît, clique sur « Informations complémentaires » puis « Exécuter quand même ».</span><span lang="en">Extract the whole zip, then double-click ChatBureau.exe. If a blue screen shows up, click "More info", then "Run anyway".</span></p>
-            </details>
-            <details>
-                <summary><span lang="fr">Comment l'installer sur Mac ?</span><span lang="en">How do I install it on Mac?</span></summary>
-                <p><span lang="fr">Ouvre le fichier téléchargé et glisse ChatBureau dans Applications. S'il est bloqué, va dans Réglages Système, « Confidentialité et sécurité », puis « Ouvrir quand même ». Autorise-le ensuite dans « Surveillance de l'entrée » et relance-le.</span><span lang="en">Open the downloaded file and drag ChatBureau into Applications. If it gets blocked, go to System Settings, "Privacy & Security", then "Open Anyway". Then allow it under "Input Monitoring" and launch it again.</span></p>
-                <p><span lang="fr">Pour connaître ta puce : menu Pomme, puis « À propos de ce Mac ».</span><span lang="en">To check your chip: Apple menu, then "About This Mac".</span></p>
-            </details>
-            <details>
-                <summary><span lang="fr">Est-ce qu'il reste visible pendant que je joue ?</span><span lang="en">Does he stay visible while I play?</span></summary>
-                <p><span lang="fr">Oui, si ton jeu est en « plein écran fenêtré » (ou « sans bordure »). En plein écran exclusif, le jeu passe devant tout le reste.</span><span lang="en">Yes, if your game runs in "borderless" or "windowed fullscreen" mode. In exclusive fullscreen, the game covers everything else.</span></p>
-            </details>
-            <details>
-                <summary><span lang="fr">Pourquoi il lit mon clavier ?</span><span lang="en">Why does it read my keyboard?</span></summary>
-                <p><span lang="fr">Pour savoir quelle patte bouger. Il n'enregistre pas ce que tu tapes et n'envoie rien sur internet.</span><span lang="en">To know which paw to move. It doesn't save what you type and sends nothing online.</span></p>
-            </details>
+            </div>
         </section>
     </main>
 
     <footer>
+        <a href="guide.html"><span lang="fr">Aide</span><span lang="en">Help</span></a>
         <a href="mentions-legales.html"><span lang="fr">Mentions légales</span><span lang="en">Legal notice</span></a>
     </footer>
-
     <script src="langue.js"></script>
     <script src="lib/three.min.js"></script>
     <script src="modele.js"></script>
     <script src="chat.js"></script>
     <script src="script.js"></script>
-    <script src="garde-robe.js"></script>
 </body>
 </html>

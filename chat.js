@@ -248,14 +248,7 @@ clavier.forEach(function (piece) {
     piece.jour.color.set(couleurJour(piece.sorte));
 });
 
-function couleurLed(t) {
-    const teinte = (t * 45) % 360;
-    function canal(n) {
-        const k = (n + teinte / 60) % 6;
-        return 1 - 0.75 * Math.max(0, Math.min(k, 4 - k, 1));
-    }
-    lumiereClavier.color.setRGB(canal(5), canal(3), canal(1));
-}
+lumiereClavier.color.set("#c48cff");
 
 const etatChat = {
     atteinte: [[0, 0, 0], [0, 0, 0]],
@@ -319,11 +312,7 @@ function etirer(i, d) {
     });
 }
 
-function adoucir(depart, arrivee, force, duree) {
-    return depart + (arrivee - depart) * (1 - Math.pow(1 - force, duree * 60));
-}
-
-function animer(t, duree) {
+function animer(t) {
     etatChat.dort = t - etatChat.dernierGeste > 12;
     const sourisActive = t - etatChat.derniereSouris < 1 && t - etatChat.derniereTouche > 0.6;
     const gx = etatChat.regardX;
@@ -332,7 +321,6 @@ function animer(t, duree) {
     souris.position.x = gx * 0.07;
     souris.position.z = -gy * 0.07;
     lueur.visible = etatChat.tenue[0] !== null || etatChat.tenue[1] !== null || t - etatChat.derniereTouche < 0.15;
-    couleurLed(t);
 
     for (let i = 0; i < 2; i++) {
         let cible = [0, 0, 0];
@@ -342,22 +330,21 @@ function animer(t, duree) {
             cible = [SOURIS_X + gx * 0.07 - PATTES[1][0], KY - 0.31 - PATTES[1][1], KZ - gy * 0.07 - PATTES[1][2]];
         }
         for (let c = 0; c < 3; c++) {
-            etatChat.atteinte[i][c] = adoucir(etatChat.atteinte[i][c], cible[c], 0.4, duree);
+            etatChat.atteinte[i][c] = cible[c];
         }
         etirer(i, etatChat.atteinte[i]);
     }
 
-    const ferme = etatChat.dort || t % 4 < 0.12;
+    const ferme = etatChat.dort;
     for (let i = 0; i < 2; i++) {
-        paupieres[i].scale.y = adoucir(paupieres[i].scale.y, ferme ? 0.08 : 1, 0.4, duree);
-        iris[i].position.x = adoucir(iris[i].position.x, gx * 0.022, 0.3, duree);
-        iris[i].position.y = adoucir(iris[i].position.y, gy * 0.02, 0.3, duree);
+        paupieres[i].scale.y = ferme ? 0.08 : 1;
+        iris[i].position.x = gx * 0.022;
+        iris[i].position.y = gy * 0.02;
     }
 
-    tete.rotation.y = adoucir(tete.rotation.y, etatChat.dort ? 0 : -gx * 22 * DEGRE, 0.12, duree);
-    hochement.rotation.x = adoucir(hochement.rotation.x, (etatChat.dort ? 14 : gy * 12) * DEGRE, 0.12, duree);
-    queue.rotation.z = Math.sin(t * (etatChat.dort ? 0.8 : 2)) * 6 * DEGRE;
-}
+    tete.rotation.y = etatChat.dort ? 0 : -gx * 22 * DEGRE;
+    hochement.rotation.x = (etatChat.dort ? 14 : gy * 12) * DEGRE;
+    }
 
 function eclairer(nuit) {
     etatChat.nuit = nuit;

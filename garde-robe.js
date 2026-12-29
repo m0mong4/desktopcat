@@ -35,3 +35,19 @@ champNom.addEventListener("keydown", function (event) {
 window.addEventListener("resize", function () {
     placerNom();
 });
+
+const onglets = document.querySelectorAll("[data-onglet]");
+
+onglets.forEach(function (onglet) {
+    onglet.addEventListener("click", function () {
+        const garde = onglet.dataset.onglet === "tenues";
+        onglets.forEach(function (autre) {
+            autre.setAttribute("aria-pressed", autre === onglet);
+        });
+        document.getElementById("chat").hidden = garde;
+        document.getElementById("vitrine").hidden = !garde;
+        document.querySelector(".pelages").hidden = garde;
+        document.getElementById("penderie").hidden = !garde;
+        placerNom();
+    });
+});

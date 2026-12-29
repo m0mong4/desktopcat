@@ -44,12 +44,24 @@ function portraits() {
 function poser(id, reglage) {
     reglage();
     for (let i = 0; i < 60; i++) {
-        animer(100.5 + i / 60, 1 / 60);
+        animer(100.5 + i / 60);
     }
     dessiner(document.getElementById(id), VUE_ENTIERE);
 }
 
 function illustrations() {
+    poser("pose-frappe", function () {
+        appuyer("R");
+        appuyer("O");
+        etatChat.dernierGeste = 101;
+        etatChat.derniereSouris = -9;
+        etatChat.regardX = 0;
+        etatChat.regardY = 0.5;
+    });
+    relacher("R");
+    relacher("O");
+    etatChat.frappe = [-9, -9];
+    etatChat.derniereTouche = -9;
     poser("pose-souris", function () {
         etatChat.dernierGeste = 101;
         etatChat.derniereSouris = 101;
@@ -89,7 +101,7 @@ function boucle() {
     if (!chatVisible || t - avant < 1 / 31) {
         return;
     }
-    animer(t, Math.min(0.05, t - avant));
+    animer(t);
     avant = t;
     dessiner(toile, VUE_ENTIERE);
 }
